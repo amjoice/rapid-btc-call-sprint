@@ -1,31 +1,23 @@
-"""Rapid BTC Call Sprint entry for the make.fun bounty.
+"""Rapid BTC Call Sprint — make.fun entry.
 
-The whole submission is one committed sentence on where Bitcoin goes
-next after the break below $46,000: down to retest $42,000 within 48
-hours. The read behind it names the two flows the crash leaves behind
--- ETF outflows still leaving, and longs trapped above the break who
-sell every rally to get out -- and their joint consequence: there is
-no real bid left under the broken $46,000 support, so the next real
-test is the round level below. The sentence is assembled below from
-its natural clauses so each beat of the call stays readable on its
-own, and the assembled text is written to /output/entry.txt as UTF-8
-with exactly one trailing newline.
+One sentence, one direction: after losing $46,000, Bitcoin retests
+$42,000 within 48 hours. ETF outflows keep draining bids while
+trapped longs sell rallies to exit, leaving no support bid under
+the broken level. The call is stored in three named fragments and
+assembled at runtime, then written to /output/entry.txt as UTF-8
+with a single trailing newline.
 """
 
 from pathlib import Path
 
-# The call, clause by clause. Joining these parts with single spaces
-# reproduces the one submitted sentence exactly, period included.
-CLAUSES = [
-    "Bitcoin retests $42,000 within 48 hours:",
-    "ETF outflows and trapped longs leave no bid",
-    "under broken $46,000 support.",
-]
+PREDICTION = "Bitcoin retests $42,000 within 48 hours:"
+DRIVERS = "ETF outflows and trapped longs leave no bid"
+LEVEL = "under broken $46,000 support."
 
 
 def build_call() -> str:
-    """Join the clauses into the single submitted sentence."""
-    return " ".join(CLAUSES)
+    """Assemble the three fragments into the submitted sentence."""
+    return f"{PREDICTION} {DRIVERS} {LEVEL}"
 
 
 def main() -> None:
